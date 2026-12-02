@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivi de séance</title>
+<meta name="description" content="Suivi en direct de la séance publique du Sénat : étape, amendement en discussion, rythme, votes. Outil non officiel.">
+<meta name="theme-color" content="#16213A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Séance">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="tete">
+    <div class="tete-l">
+      <span class="pt" aria-hidden="true"></span><b>SUIVI DE SÉANCE</b>
+      <span class="maj" id="maj"></span>
+    </div>
+    <div class="tete-r">
+      <button type="button" class="lien-tete" id="b-source">Commission</button>
+      <a class="lien-tete" href="https://videos.senat.fr/direct" target="_blank" rel="noopener">Vidéo</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="bloc-texte" id="texte"><p class="vide">Chargement de la séance…</p></section>
+    <section id="etape"></section>
+    <section class="tuiles" id="tuiles"></section>
+    <nav class="onglets" aria-label="Vues">
+      <button type="button" data-v="derouleur" class="on">Dérouleur</button>
+      <button type="button" data-v="rythme">Rythme</button>
+      <button type="button" data-v="bilan">Bilan</button>
+      <button type="button" data-v="calendrier">Calendrier</button>
+      <button type="button" data-v="suivis">Mes suivis</button>
+    </nav>
+    <section id="vue"></section>
+  </main>
+  <footer class="pied">
+    Outil non officiel · données publiques du Sénat (« En séance », ordre du jour, scrutins publics, comptes rendus) ·
+    les heures de passage sont des estimations.
+  </footer>
+  <button type="button" class="aller" id="aller" hidden>Amendement en cours</button>
+</div>
+<script src="config.js"></script>
+<script src="graphiques.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Suivi de séance">
+  <rect width="512" height="512" rx="112" fill="#16213A"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M96 352a160 160 0 0 1 320 0" stroke="#FFFFFF" stroke-width="34"/>
+    <path d="M156 352a100 100 0 0 1 200 0" stroke="#FFFFFF" stroke-width="34" opacity=".75"/>
+    <path d="M212 352a44 44 0 0 1 88 0" stroke="#E35D6A" stroke-width="34"/>
+  </g>
+  <rect x="96" y="384" width="320" height="22" rx="11" fill="#FFFFFF" opacity=".35"/>
+</svg>
