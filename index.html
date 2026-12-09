@@ -1,54 +1,288 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Suivi de séance</title>
-<meta name="description" content="Suivi en direct de la séance publique du Sénat : étape, amendement en discussion, rythme, votes. Outil non officiel.">
+<title>Le Plateau — séance du Sénat</title>
+<meta name="description" content="Suivi en direct de la séance publique du Sénat : étape en cours, dérouleur, rythme, bilan, calendrier et suivis. Outil non officiel.">
 <meta name="theme-color" content="#16213A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Séance">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le Plateau">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div id="app">
-  <header class="tete">
-    <div class="tete-l">
-      <span class="pt" aria-hidden="true"></span><b>SUIVI DE SÉANCE</b>
-      <span class="maj" id="maj"></span>
+<div class="lp-root" id="root">
+
+<header class="lp-header">
+  <div class="lp-header__in">
+    <a href="#seance" aria-label="Le Plateau, onglet Séance" style="display:inline-flex; flex-direction:column; text-decoration:none">
+      <span style="display:flex; align-items:baseline; gap:7px">
+        <svg viewBox="5 13 54 27" width="30" height="15" aria-hidden="true"><path d="M8 40 A24 24 0 0 1 56 40" fill="none" stroke="#F3F4F1" stroke-width="6"/><path d="M19 40 A13 13 0 0 1 45 40" fill="none" stroke="#F3F4F1" stroke-width="6"/></svg>
+        <span style="font-size:20px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--on-brand); white-space:nowrap">Le Plateau</span>
+      </span>
+      <span style="height:3px; background:var(--brand-accent-on-brand); margin-top:5px"></span>
+    </a>
+    <span class="lp-header__spacer"></span>
+    <span class="lp-status lp-status--closed" id="status"><span class="lp-status__dot"></span><span id="status-txt">Chargement…</span></span>
+    <button class="lp-header__btn" type="button" id="btn-refresh" aria-label="Actualiser maintenant" title="Actualiser maintenant">
+      <svg class="lp-icon" viewBox="0 0 24 24" style="width:20px; height:20px" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+    <button class="lp-header__btn" type="button" id="btn-theme" aria-label="Changer de thème" title="Thème jour / nuit">
+      <svg class="lp-icon" viewBox="0 0 24 24" style="width:20px; height:20px" aria-hidden="true" id="ico-theme"></svg>
+    </button>
+  </div>
+</header>
+
+<main class="lp-main">
+  <section style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px">
+    <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+      <p class="label lp-label" id="hero-date">Séance publique</p>
+      <h1 class="display" id="hero-titre" style="text-wrap:balance">Chargement…</h1>
+      <p class="small lp-muted"><span id="hero-sub"></span> <span id="updated">connexion…</span></p>
     </div>
-    <div class="tete-r">
-      <button type="button" class="lien-tete" id="b-source">Commission</button>
-      <a class="lien-tete" href="https://videos.senat.fr/direct" target="_blank" rel="noopener">Vidéo</a>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <a class="lp-btn lp-btn--secondary" id="btn-dossier" target="_blank" rel="noopener" hidden>Dossier législatif</a>
+      <a class="lp-btn lp-btn--primary" href="https://videos.senat.fr/direct" target="_blank" rel="noopener">
+        <svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 8 6 4-6 4z"/><rect x="2" y="4" width="20" height="16" rx="3"/></svg>Vidéo en direct</a>
     </div>
-  </header>
-  <main id="main">
-    <section class="bloc-texte" id="texte"><p class="vide">Chargement de la séance…</p></section>
-    <section id="etape"></section>
-    <section class="tuiles" id="tuiles"></section>
-    <nav class="onglets" aria-label="Vues">
-      <button type="button" data-v="derouleur" class="on">Dérouleur</button>
-      <button type="button" data-v="rythme">Rythme</button>
-      <button type="button" data-v="bilan">Bilan</button>
-      <button type="button" data-v="calendrier">Calendrier</button>
-      <button type="button" data-v="suivis">Mes suivis</button>
-    </nav>
-    <section id="vue"></section>
-  </main>
-  <footer class="pied">
-    Outil non officiel · données publiques du Sénat (« En séance », ordre du jour, scrutins publics, comptes rendus) ·
-    les heures de passage sont des estimations.
-  </footer>
-  <button type="button" class="aller" id="aller" hidden>Amendement en cours</button>
+  </section>
+
+  <div class="lp-alert" id="alert" hidden role="alert">
+    <svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+    <div><p class="lp-alert__title">Données partiellement indisponibles</p><p class="small" id="alert-txt"></p></div>
+  </div>
+
+  <nav class="lp-tabs" aria-label="Onglets">
+    <a href="#seance">Séance</a>
+    <a href="#derouleur">Dérouleur</a>
+    <a href="#textes">Textes</a>
+    <a href="#rythme">Rythme</a>
+    <a href="#bilan">Bilan</a>
+    <a href="#calendrier">Calendrier</a>
+    <a href="#suivis">Mes suivis <span class="lp-badge" id="badge-suivis" hidden></span></a>
+  </nav>
+
+  <!-- ============ SÉANCE ============ -->
+  <section class="lp-view" id="view-seance" data-view="seance">
+    <div class="lp-phase" id="phase">
+      <span class="label lp-phase__tag" id="phase-tag"><span class="lp-phase__dot"></span><span id="phase-tag-txt">Chargement</span></span>
+      <h2 class="lp-phase__title" id="phase-title">…</h2>
+      <p class="body" id="phase-sub"></p>
+      <div class="lp-phase__facts" id="phase-facts"></div>
+      <div class="lp-steps" id="phase-steps" aria-label="Déroulé type d'un texte"></div>
+    </div>
+
+    <div class="lp-cols">
+      <div class="lp-col-main">
+        <section class="lp-card" id="ctx-amdt" hidden>
+          <div class="lp-card__head"><h2 class="heading">Amendements</h2><a class="small" href="#derouleur" style="font-weight:600">Ouvrir le dérouleur</a></div>
+          <ul class="lp-amdt-list" id="ctx-amdt-list" style="margin:0 -24px -24px"></ul>
+        </section>
+        <section class="lp-card" id="ctx-dg" hidden>
+          <div class="lp-card__head"><h2 class="heading" id="ctx-dg-title">Discussion générale</h2><span class="small lp-muted" id="ctx-dg-sub"></span></div>
+          <ul class="lp-amdt-list" id="ctx-dg-list" style="margin:0 -24px -24px"></ul>
+        </section>
+        <section class="lp-card" id="ctx-scrutin" hidden>
+          <div class="lp-card__head"><h2 class="heading">Dernier scrutin public</h2></div>
+          <p class="body" id="ctx-scrutin-txt"></p>
+        </section>
+        <section class="lp-card">
+          <div class="lp-card__head"><h2 class="heading">Fil de la séance</h2><span class="small lp-muted">relevé par cette page et par le relais</span></div>
+          <ol class="lp-schedule" id="fil"></ol>
+        </section>
+      </div>
+      <aside class="lp-col-side">
+        <section class="lp-card" style="padding:20px">
+          <div class="lp-card__head"><h2 class="heading">Ordre du jour</h2><a class="small" href="#textes" style="font-weight:600">Tous les textes</a></div>
+          <ol class="lp-schedule" id="odj"></ol>
+        </section>
+        <section class="lp-counters" id="seance-counters" style="grid-template-columns:repeat(2,minmax(0,1fr))"></section>
+        <section class="lp-card" id="seance-suivis" hidden>
+          <div class="lp-card__head"><h2 class="heading">Mes suivis à venir</h2><a class="small" href="#suivis" style="font-weight:600">Mes suivis</a></div>
+          <ul class="lp-amdt-list" id="seance-suivis-list" style="margin:0 -24px -24px"></ul>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ DÉROULEUR ============ -->
+  <section class="lp-view" id="view-derouleur" data-view="derouleur" hidden>
+    <div class="lp-chips" id="der-chips" role="group" aria-label="Choix du texte"></div>
+    <div id="der-current"></div>
+    <div class="lp-counters" id="der-counters"></div>
+    <div class="lp-filters" role="search" aria-label="Filtrer le dérouleur">
+      <label class="lp-field"><span>Article</span><select class="lp-input" id="f-art"><option value="">Tous les articles</option></select></label>
+      <label class="lp-field"><span>Groupe</span><select class="lp-input" id="f-grp"><option value="">Tous les groupes</option></select></label>
+      <label class="lp-field"><span>Statut</span><select class="lp-input" id="f-st">
+        <option value="tous">Tous</option><option value="restants">À examiner</option><option value="examines">Examinés</option>
+        <option value="adoptes">Adoptés</option><option value="rejetes">Rejetés</option><option value="suivis">Mes suivis</option></select></label>
+      <label class="lp-field lp-field--grow"><span>Recherche</span><input class="lp-input" id="f-q" type="search" placeholder="N°, sénateur, groupe, article" autocomplete="off"></label>
+    </div>
+    <div class="lp-toolbar">
+      <p class="small lp-muted" id="der-estim" style="flex:1 1 420px" hidden></p>
+      <label class="lp-check"><input type="checkbox" id="der-follow" checked> Suivre l'amendement en cours</label>
+    </div>
+    <div class="lp-card lp-card--flush lp-der"><ul class="lp-amdt-list" id="der-list"></ul></div>
+    <p class="small lp-muted">Source : flux en direct du Sénat, actualisé toutes les 20 s ; groupes, avis, cosignataires et objets lus par le relais. <a id="der-src" target="_blank" rel="noopener">Ouvrir ce dérouleur sur senat.fr</a> · <a href="https://www.senat.fr/enseance/textes/accueil.html" target="_blank" rel="noopener">Textes en séance sur senat.fr</a></p>
+  </section>
+
+  <!-- ============ TEXTES ============ -->
+  <section class="lp-view" id="view-textes" data-view="textes" hidden>
+    <div class="lp-toolbar"><h2 class="heading">Textes inscrits aujourd'hui</h2><a class="small" href="https://www.senat.fr/enseance/textes/accueil.html" target="_blank" rel="noopener" style="font-weight:600">Voir sur senat.fr</a></div>
+    <div class="lp-textgrid" id="textes-grid"></div>
+  </section>
+
+  <!-- ============ RYTHME ============ -->
+  <section class="lp-view" id="view-rythme" data-view="rythme" hidden>
+    <div class="lp-chips" id="rythme-chips" role="group" aria-label="Choix du texte"></div>
+    <div class="lp-chips" id="rythme-days" role="group" aria-label="Jour de séance"></div>
+    <div class="lp-counters" id="rythme-counters"></div>
+    <section class="lp-card">
+      <div class="lp-card__head">
+        <h2 class="heading">Progression, amendement par amendement</h2>
+        <div class="lp-seg" role="group" aria-label="Période affichée" id="rythme-win">
+          <button type="button" data-win="all" aria-pressed="true">Toute la séance</button>
+          <button type="button" data-win="120" aria-pressed="false">2 h</button>
+          <button type="button" data-win="60" aria-pressed="false">1 h</button>
+        </div>
+      </div>
+      <div class="lp-line" id="rythme-line"></div>
+      <div class="lp-legend small" style="margin-top:12px"><span><i style="background:var(--data-1); height:3px"></i>Amendements examinés (cumul)</span><span><i style="background:var(--data-highlight); border-radius:50%"></i>Dernier vote</span><span id="rythme-line-susp" hidden><i class="lp-s-autre"></i>Suspension</span></div>
+      <p class="small lp-muted" style="margin-top:8px">Chaque marche de la courbe est un amendement examiné. Survolez ou touchez la courbe pour voir l'heure, le numéro et le temps passé ; au clavier, flèches gauche et droite.</p>
+    </section>
+    <section class="lp-card">
+      <div class="lp-card__head">
+        <h2 class="heading">Amendements examinés par <span id="rythme-unit">heure</span></h2>
+        <div class="lp-seg" role="group" aria-label="Pas de temps" id="rythme-step">
+          <button type="button" data-step="60" aria-pressed="true">Par heure</button>
+          <button type="button" data-step="15" aria-pressed="false">Par ¼ d'heure</button>
+        </div>
+      </div>
+      <div class="lp-chart" id="rythme-chart" role="img"></div>
+      <div class="lp-legend small" style="margin-top:12px"><span><i style="background:var(--data-2)"></i>Tranches terminées</span><span><i style="background:var(--data-highlight)"></i>Tranche en cours</span><span id="rythme-leg-susp" hidden><i class="lp-s-autre"></i>Suspension</span></div>
+    </section>
+    <section class="lp-card" id="rythme-faits" hidden>
+      <div class="lp-card__head"><h2 class="heading">Points marquants</h2><span class="small lp-muted" id="rythme-faits-sub"></span></div>
+      <ul class="lp-amdt-list" id="rythme-faits-list" style="margin:0 -24px -24px"></ul>
+    </section>
+    <p class="lp-note small" id="rythme-note"></p>
+  </section>
+
+  <!-- ============ BILAN ============ -->
+  <section class="lp-view" id="view-bilan" data-view="bilan" hidden>
+    <div class="lp-chips" id="bilan-chips" role="group" aria-label="Choix du texte"></div>
+    <div class="lp-counters" id="bilan-counters"></div>
+    <section class="lp-card lp-card--flush">
+      <div class="lp-card__head" style="padding:20px 24px 4px"><h2 class="heading">Par groupe</h2><span style="display:flex; gap:12px; align-items:center; flex-wrap:wrap"><span class="small lp-muted" id="bilan-scope"></span><button type="button" class="lp-btn lp-btn--secondary lp-btn--sm" data-copie="groupes">Copier pour Excel</button></span></div>
+      <div class="lp-scroll-x"><table class="lp-table" id="bilan-table"></table></div>
+      <div class="lp-legend small" style="padding:14px 24px 20px">
+        <span><i class="lp-s-adopte"></i>Adoptés</span><span><i class="lp-s-rejete"></i>Rejetés</span><span><i class="lp-s-autre"></i>Autres (retirés, tombés, non soutenus…)</span><span><i class="lp-s-restant"></i>Restants</span>
+      </div>
+    </section>
+    <section class="lp-card">
+      <div class="lp-card__head"><h2 class="heading">Par sort, sur chaque texte du jour</h2><span style="display:flex; gap:12px; align-items:center"><span class="small lp-muted">flux du Sénat</span><button type="button" class="lp-btn lp-btn--secondary lp-btn--sm" data-copie="sorts">Copier pour Excel</button></span></div>
+      <div class="lp-scroll-x"><table class="lp-table" id="bilan-sorts"></table></div>
+    </section>
+  </section>
+
+  <!-- ============ CALENDRIER ============ -->
+  <section class="lp-view" id="view-calendrier" data-view="calendrier" hidden>
+    <div class="lp-cols">
+      <div class="lp-col-main">
+        <section class="lp-card">
+          <div class="lp-card__head" style="align-items:center">
+            <button type="button" class="lp-btn lp-btn--secondary lp-btn--sm" data-mois="-1" aria-label="Mois précédent">‹</button>
+            <h2 class="heading" id="cal-title" style="text-transform:capitalize"></h2>
+            <button type="button" class="lp-btn lp-btn--secondary lp-btn--sm" data-mois="1" aria-label="Mois suivant">›</button>
+          </div>
+          <div class="lp-cal" id="cal-grid"></div>
+          <div class="lp-legend small" style="margin-top:14px"><span><i style="background:var(--ink)"></i>Aujourd'hui</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--border-strong)"></i>Séance prévue</span><span><i style="background:var(--adopte); height:3px"></i>Rythme enregistré</span></div>
+        </section>
+      </div>
+      <aside class="lp-col-side">
+        <section class="lp-card">
+          <div class="lp-card__head"><h2 class="heading" id="cal-day-title"></h2></div>
+          <div id="cal-day"></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ MES SUIVIS ============ -->
+  <section class="lp-view" id="view-suivis" data-view="suivis" hidden>
+    <div class="lp-cols">
+      <div class="lp-col-main">
+        <section class="lp-card lp-card--flush">
+          <div class="lp-card__head" style="padding:20px 24px 0"><h2 class="heading">Prochains amendements suivis</h2><span class="small lp-muted" id="s-next-sub"></span></div>
+          <ul class="lp-amdt-list" id="s-next" style="border-top:1px solid var(--border)"></ul>
+        </section>
+        <section class="lp-card lp-card--flush" id="s-other-card" hidden>
+          <div class="lp-card__head" style="padding:20px 24px 0"><h2 class="heading">Sur les autres textes du jour</h2></div>
+          <ul class="lp-amdt-list" id="s-other" style="border-top:1px solid var(--border)"></ul>
+        </section>
+        <section class="lp-card lp-card--flush" id="s-done-card" hidden>
+          <div class="lp-card__head" style="padding:20px 24px 0"><h2 class="heading">Déjà examinés aujourd'hui</h2></div>
+          <ul class="lp-amdt-list" id="s-done" style="border-top:1px solid var(--border)"></ul>
+        </section>
+      </div>
+      <aside class="lp-col-side">
+        <section class="lp-card">
+          <div class="lp-card__head"><h2 class="heading">Ajouter un suivi</h2></div>
+          <form id="s-form" class="lp-form">
+            <label class="lp-field"><span>Type</span><select class="lp-input" id="s-type">
+              <option value="senateur">Sénateur</option><option value="groupe">Groupe</option><option value="amdt">Amendement</option><option value="article">Article</option></select></label>
+            <label class="lp-field"><span>Valeur</span><input class="lp-input" id="s-val" list="s-liste" placeholder="ex. GACQUERRE, UC, II-1990, Article 7" autocomplete="off"></label>
+            <datalist id="s-liste"></datalist>
+            <button class="lp-btn lp-btn--primary" type="submit">Ajouter</button>
+          </form>
+          <div class="lp-chips" id="s-chips" style="margin-top:14px"></div>
+          <p class="small lp-muted" style="margin-top:12px">Vos suivis sont gardés sur cet appareil. Un sénateur est reconnu quand il est premier signataire.</p>
+        </section>
+        <section class="lp-card">
+          <div class="lp-card__head"><h2 class="heading">Alertes</h2></div>
+          <p class="small">Sur cet appareil, l'application vous prévient quand un amendement suivi approche, tant qu'elle est ouverte. Pour être prévenu application fermée, indiquez une adresse e-mail : le relais enverra l'alerte.</p>
+          <div style="margin-top:12px"><button type="button" class="lp-btn lp-btn--secondary lp-btn--sm" id="s-notif">Activer les notifications</button></div>
+          <div class="lp-form" style="margin-top:14px">
+            <label class="lp-field lp-field--grow"><span>Adresse e-mail</span><input class="lp-input" type="email" id="s-mail" placeholder="facultatif" autocomplete="email"></label>
+            <label class="lp-field" style="flex:0 0 120px"><span>Prévenir à</span><input class="lp-input" type="number" id="s-seuil" min="1" max="100" inputmode="numeric"></label>
+          </div>
+          <p class="small lp-muted" style="margin-top:6px">« Prévenir à » : nombre d'amendements restant avant le vôtre.</p>
+          <div style="margin-top:12px"><button type="button" class="lp-btn lp-btn--primary lp-btn--sm" id="s-enr">Enregistrer les alertes e-mail</button></div>
+          <p class="small" id="s-etat" role="status" style="margin-top:10px"></p>
+        </section>
+        <section class="lp-card">
+          <div class="lp-card__head"><h2 class="heading">Profil commun du relais</h2></div>
+          <p class="small" id="s-script"></p>
+        </section>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-foot small lp-muted">Outil non officiel · données publiques du Sénat (« En séance », ordre du jour, scrutins publics, comptes rendus, direct vidéo) · les heures de passage sont des estimations.</footer>
+
+<button type="button" class="lp-btn lp-btn--primary lp-aller" id="aller" hidden>
+  <svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Amendement en cours</button>
+
+<nav class="lp-bottomnav" aria-label="Onglets">
+  <a href="#seance"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Séance</a>
+  <a href="#derouleur"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Dérouleur</a>
+  <a href="#textes"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Textes</a>
+  <a href="#rythme"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="m4 16 5-6 4 3 7-8"/></svg>Rythme</a>
+  <a href="#bilan"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Bilan</a>
+  <a href="#calendrier"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agenda</a>
+  <a href="#suivis"><svg class="lp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg>Suivis<span class="lp-dotbadge" id="badge-suivis-m" hidden></span></a>
+</nav>
 </div>
 <script src="config.js"></script>
-<script src="graphiques.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,36 +1,39 @@
-# Suivi de séance
+# Le Plateau
 
-Application web (installable sur téléphone et ordinateur) pour suivre en direct la séance publique du Sénat :
-étape en cours, amendement en discussion, dérouleur complet avec avis, cosignataires et heures de passage
-estimées, rythme de la séance, bilans par groupe et par article, calendrier, suivis personnels et alertes.
+Application web, installable sur ordinateur et sur téléphone, pour suivre en direct la séance publique du Sénat.
+Outil non officiel : les données viennent des pages publiques du Sénat et d'un relais Google Apps Script,
+dont l'adresse se trouve dans `config.js`.
 
-Outil non officiel. Les données viennent des pages publiques du Sénat, lues par un relais
-(Google Apps Script aujourd'hui) dont l'adresse se trouve dans `config.js`.
+## Onglets
+
+| Onglet | Contenu |
+|---|---|
+| Séance | étape en cours, amendements autour de celui en discussion, orateurs, dernier scrutin, fil de la séance, ordre du jour, mes suivis à venir |
+| Dérouleur | amendement en cours mis en avant, filtres par article, groupe, statut et recherche, couleurs des sorts, discussions communes, identiques, sous-amendements, avis, cosignataires, objet, heures de passage estimées |
+| Textes | textes inscrits ce jour, avec leur avancement |
+| Rythme | courbe amendement par amendement (survol : heure, numéro, temps passé), barres par heure ou par quart d'heure, points marquants |
+| Bilan | par groupe et par sort, pour un texte ou pour tous les textes du jour, avec un bouton « Copier pour Excel » |
+| Calendrier | séances prévues, jours dont le rythme est enregistré |
+| Mes suivis | suivis par sénateur, groupe, amendement ou article ; notifications sur l'appareil et alertes par e-mail envoyées par le relais |
 
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
 | `index.html` | page de l'application |
-| `styles.css` | mise en forme (thème clair et sombre) |
-| `config.js` | **adresse du relais** et réglages (rythme par défaut, suspensions) |
+| `styles.css` | charte Le Plateau (thèmes jour et nuit) |
+| `config.js` | **adresse du relais** et réglages (rythme par défaut, suspensions habituelles) |
 | `app.js` | fonctionnement de l'application |
-| `graphiques.js` | graphiques de l'onglet Rythme |
-| `manifest.webmanifest`, `sw.js`, `icones/` | installation comme application |
+| `manifest.webmanifest`, `sw.js`, `icones/` | installation comme application et mises à jour automatiques |
 
-## Mise en ligne sur GitHub Pages
+## Mise à jour du dépôt
 
-1. Créer un dépôt public sur github.com (par exemple `suivi-seance`).
-2. « Add file » → « Upload files » : glisser **le contenu** de ce dossier (pas le dossier lui-même), puis « Commit changes ».
-3. « Settings » → « Pages » → « Build and deployment » : Source « Deploy from a branch », branche `main`, dossier `/ (root)`, « Save ».
-4. Après une à deux minutes, l'application est en ligne à `https://<compte>.github.io/suivi-seance/`.
+1. Sur github.com, ouvrir le dépôt, puis « Add file » → « Upload files ».
+2. Glisser **le contenu** du dossier (les fichiers et le dossier `icones`), pas le dossier lui-même.
+3. « Commit changes ». Après une à deux minutes, la nouvelle version est en ligne.
 
-## Mise à jour
-
-Déposer les fichiers modifiés de la même façon (« Upload files » remplace les fichiers existants).
-L'application se met à jour d'elle-même au chargement suivant.
+L'application installée se met à jour d'elle-même au chargement suivant.
 
 ## Changer de relais
 
-Modifier la ligne `relais:` de `config.js` (passage sur Cloudflare puis Scaleway, par exemple).
-Le reste de l'application ne change pas.
+Modifier la ligne `relais:` de `config.js`. Le reste de l'application ne change pas.
